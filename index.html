@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسماء الله الحسنى وتحليلها العددي</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            background-color: #f5f5f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .names-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .name-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        .name-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .name-arabic {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .name-values {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .value-badge {
+            background-color: #e9ecef;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+        .results {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .number-card {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .number-card.found {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        .number-card.not-found {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        .number {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .calculation-explanation {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .names-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>أسماء الله الحسنى وتحليلها العددي</h1>
+        
+        <div class="intro">
+            <p>هذا التطبيق يحسب القيم العددية لأسماء الله الحسنى باستخدام طرق الحساب المختلفة (الكبير، الصغير، الأوسط، الأصغر)، ثم يحول كل قيمة إلى رقم واحد بين 1 و9.</p>
+        </div>
+        
+        <div class="names-container" id="namesContainer">
+            <!-- سيتم ملء هذا القسم بالكود JavaScript -->
+        </div>
+        
+        <div class="results">
+            <h2>النتائج: وجود الأرقام من 1 إلى 9</h2>
+            <div class="results-grid" id="resultsGrid">
+                <!-- سيتم ملء هذا القسم بالكود JavaScript -->
+            </div>
+        </div>
+        
+        <div class="calculation-explanation">
+            <h3>كيفية الحساب:</h3>
+            <p>يتم حساب القيمة العددية لكل اسم باستخدام طرق الحساب الأربعة:</p>
+            <ul>
+                <li><strong>الكبير</strong>: استخدام قيم الحروف التقليدية (أ=1، ب=2، ...، غ=1000)</li>
+                <li><strong>الصغير</strong>: جمع أرقام القيمة الكبيرة حتى يتم الحصول على رقم واحد</li>
+                <li><strong>الأوسط</strong>: طريقة حسابية متوسطة بين الكبير والصغير</li>
+                <li><strong>الأصغر</strong>: طريقة حسابية مبسطة تعتمد على ترتيب الحروف الأبجدي</li>
+            </ul>
+            <p>ثم يتم تحويل كل قيمة إلى رقم واحد بين 1 و9 عن طريق جمع أرقامها بشكل متكرر.</p>
+        </div>
+    </div>
+
+    <script>
+        // قائمة أسماء الله الحسنى (من الله إلى الصبور)
+        const names = [
+            "الله", "الرحمن", "الرحيم", "الملك", "القدوس", "السلام", "المؤمن", "المهيمن",
+            "العزيز", "الجبار", "المتكبر", "الخالق", "البارئ", "المصور", "الغفار", "القهار",
+            "الوهاب", "الرزاق", "الفتاح", "العليم", "القابض", "الباسط", "الخافض", "الرافع",
+            "المعز", "المذل", "السميع", "البصير", "الحكم", "العدل", "اللطيف", "الخبير",
+            "الحليم", "العظيم", "الغفور", "الشكور", "العلي", "الكبير", "الحفيظ", "المقيت",
+            "الحسيب", "الجليل", "الكريم", "الرقيب", "المجيب", "الواسع", "الحكيم", "الودود",
+            "المجيد", "الباعث", "الشهيد", "الحق", "الوكيل", "القوي", "المتين", "الولي",
+            "الحميد", "المحصي", "المبدئ", "المعيد", "المحيي", "المميت", "الحي", "القيوم",
+            "الواجد", "الماجد", "الواحد", "الصمد", "القادر", "المقتدر", "المقدم", "المؤخر",
+            "الأول", "الآخر", "الظاهر", "الباطن", "الوالى", "المتعال", "البر", "التواب",
+            "المنتقم", "العفو", "الرؤوف", "مالك الملك", "ذو الجلال والإكرام", "المقسط", "الجامع",
+            "الغني", "المغني", "المانع", "الضار", "النافع", "النور", "الهادي", "البديع",
+            "الباقي", "الوارث", "الرشيد", "الصبور"
+        ];
+
+        // قيم الحروف في الحساب الكبير
+        const letterValues = {
+            'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1, 'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'ة': 5, 'و': 6, 
+            'ز': 7, 'ح': 8, 'ط': 9, 'ي': 10, 'ى': 10, 'ك': 20, 'ل': 30, 'م': 40, 'ن': 50, 
+            'س': 60, 'ع': 70, 'ف': 80, 'ص': 90, 'ق': 100, 'ر': 200, 'ش': 300, 'ت': 400, 
+            'ث': 500, 'خ': 600, 'ذ': 700, 'ض': 800, 'ظ': 900, 'غ': 1000
+        };
+
+        // دالة للحساب الكبير
+        function calculateBig(name) {
+            let total = 0;
+            for (let char of name) {
+                if (letterValues[char]) {
+                    total += letterValues[char];
+                }
+            }
+            return total;
+        }
+
+        // دالة للحساب الصغير (جمع أرقام القيمة حتى يصبح رقم واحد)
+        function reduceToSingleDigit(number) {
+            while (number > 9) {
+                number = number.toString().split('').reduce((sum, digit) => sum + parseInt(digit), 0);
+            }
+            return number;
+        }
+
+        // دالة للحساب الأوسط (متوسط بين الكبير والصغير)
+        function calculateMedium(name) {
+            const bigValue = calculateBig(name);
+            return Math.floor(bigValue / 2);
+        }
+
+        // دالة للحساب الأصغر (حساب أبجدي مبسط)
+        function calculateSmall(name) {
+            const simpleValues = {
+                'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1, 'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'ة': 5, 
+                'و': 6, 'ز': 7, 'ح': 8, 'ط': 9, 'ي': 10, 'ى': 10, 'ك': 11, 'ل': 12, 'م': 13, 
+                'ن': 14, 'س': 15, 'ع': 16, 'ف': 17, 'ص': 18, 'ق': 19, 'ر': 20, 'ش': 21, 
+                'ت': 22, 'ث': 23, 'خ': 24, 'ذ': 25, 'ض': 26, 'ظ': 27, 'غ': 28
+            };
+            
+            let total = 0;
+            for (let char of name) {
+                if (simpleValues[char]) {
+                    total += simpleValues[char];
+                }
+            }
+            return total;
+        }
+
+        // حساب القيم وتحويلها إلى أرقام من 1 إلى 9
+        const nameCalculations = names.map(name => {
+            const big = calculateBig(name);
+            const small = reduceToSingleDigit(calculateSmall(name));
+            const medium = reduceToSingleDigit(calculateMedium(name));
+            const smallest = reduceToSingleDigit(calculateSmall(name));
+            
+            return {
+                name,
+                values: {
+                    big,
+                    small,
+                    medium,
+                    smallest
+                },
+                singleDigits: {
+                    big: reduceToSingleDigit(big),
+                    small,
+                    medium,
+                    smallest
+                }
+            };
+        });
+
+        // عرض الأسماء والحسابات
+        const namesContainer = document.getElementById('namesContainer');
+        nameCalculations.forEach(item => {
+            const nameCard = document.createElement('div');
+            nameCard.className = 'name-card';
+            
+            nameCard.innerHTML = `
+                <div class="name-arabic">${item.name}</div>
+                <div class="name-values">
+                    <span class="value-badge">ك: ${item.values.big}</span>
+                    <span class="value-badge">ص: ${item.singleDigits.small}</span>
+                    <span class="value-badge">و: ${item.singleDigits.medium}</span>
+                    <span class="value-badge">أ: ${item.singleDigits.smallest}</span>
+                </div>
+            `;
+            
+            namesContainer.appendChild(nameCard);
+        });
+
+        // التحقق من وجود الأرقام من 1 إلى 9 في جميع طرق الحساب
+        const resultsGrid = document.getElementById('resultsGrid');
+        const foundNumbers = {
+            big: new Set(),
+            small: new Set(),
+            medium: new Set(),
+            smallest: new Set()
+        };
+
+        // جمع الأرقام الموجودة
+        nameCalculations.forEach(item => {
+            foundNumbers.big.add(item.singleDigits.big);
+            foundNumbers.small.add(item.singleDigits.small);
+            foundNumbers.medium.add(item.singleDigits.medium);
+            foundNumbers.smallest.add(item.singleDigits.smallest);
+        });
+
+        // عرض النتائج
+        for (let i = 1; i <= 9; i++) {
+            const numberCard = document.createElement('div');
+            numberCard.className = 'number-card';
+            
+            const isFoundInBig = foundNumbers.big.has(i);
+            const isFoundInSmall = foundNumbers.small.has(i);
+            const isFoundInMedium = foundNumbers.medium.has(i);
+            const isFoundInSmallest = foundNumbers.smallest.has(i);
+            
+            // إذا وجد الرقم في جميع الطرق
+            if (isFoundInBig && isFoundInSmall && isFoundInMedium && isFoundInSmallest) {
+                numberCard.classList.add('found');
+            } else {
+                numberCard.classList.add('not-found');
+            }
+            
+            numberCard.innerHTML = `
+                <div class="number">${i}</div>
+                <div>الكبير: ${isFoundInBig ? '✓' : '✗'}</div>
+                <div>الصغير: ${isFoundInSmall ? '✓' : '✗'}</div>
+                <div>الأوسط: ${isFoundInMedium ? '✓' : '✗'}</div>
+                <div>الأصغر: ${isFoundInSmallest ? '✓' : '✗'}</div>
+            `;
+            
+            resultsGrid.appendChild(numberCard);
+        }
+    </script>
+</body>
+</html>
